@@ -1,2 +1,2 @@
-cryptography>=41.0.7,<47
+cryptography>=49.0.0,<50
 PyYAML>=6.0.1,<7
