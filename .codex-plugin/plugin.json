@@ -1,6 +1,6 @@
 {
   "name": "credential-vault",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Keep credentials out of agent context with encrypted local storage and safe process injection.",
   "author": {
     "name": "Arthur Gomes de Freitas Cardozo",

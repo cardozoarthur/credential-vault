@@ -24,6 +24,7 @@ CLI = (
     / "scripts"
     / "credential_vault.py"
 )
+WRAPPER = CLI.with_name("credential-vault")
 
 
 class CredentialVaultCliTests(unittest.TestCase):
@@ -139,6 +140,23 @@ class CredentialVaultCliTests(unittest.TestCase):
         self.assertFalse(self.data_path.exists())
         self.assertFalse(self.key_path.exists())
         self.assertFalse(self.codex_home.exists())
+
+    def test_bash_wrapper_works_without_an_executable_bit(self) -> None:
+        environment = self.environment.copy()
+        environment["CREDENTIAL_VAULT_PYTHON"] = sys.executable
+        completed = subprocess.run(
+            ["bash", str(WRAPPER), "--help"],
+            cwd=REPOSITORY_ROOT,
+            env=environment,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+            timeout=20,
+        )
+
+        self.assert_succeeded(completed)
+        self.assertIn("without printing secrets by default", completed.stdout)
 
     def test_secret_is_encrypted_at_rest(self) -> None:
         fake_secret = "fake-test-secret-Árvore-123!"

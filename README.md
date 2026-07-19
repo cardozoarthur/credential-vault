@@ -40,12 +40,12 @@ Or run the bundled Codex installer directly:
 export CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 python3 "$CODEX_HOME/skills/.system/skill-installer/scripts/install-skill-from-github.py" \
   --repo cardozoarthur/credential-vault \
-  --ref v0.1.0 \
+  --ref v0.1.1 \
   --path skills/credential-vault
-"$CODEX_HOME/skills/credential-vault/scripts/bootstrap"
+bash "$CODEX_HOME/skills/credential-vault/scripts/bootstrap"
 ```
 
-The direct command pins release `v0.1.0`; omit `--ref` to follow `main`. The installer refuses to overwrite an existing skill directory. Remove or rename an older installation intentionally before reinstalling.
+The direct command pins release `v0.1.1`; omit `--ref` to follow `main`. The installer refuses to overwrite an existing skill directory. Remove or rename an older installation intentionally before reinstalling.
 
 ### Manual or non-Codex installation
 
@@ -56,7 +56,7 @@ git clone https://github.com/cardozoarthur/credential-vault.git
 export CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 mkdir -p "$CODEX_HOME/skills"
 cp -a credential-vault/skills/credential-vault "$CODEX_HOME/skills/"
-"$CODEX_HOME/skills/credential-vault/scripts/bootstrap"
+bash "$CODEX_HOME/skills/credential-vault/scripts/bootstrap"
 ```
 
 Python 3.10 or newer is required. `scripts/bootstrap` installs PyYAML and cryptography into an isolated environment at `$CODEX_HOME/state/credential-vault/venv`. It uses `uv` when available and otherwise Python's standard `venv` module (`python3-venv` on Debian/Ubuntu). Override the environment location with `CREDENTIAL_VAULT_VENV` when necessary.
@@ -76,15 +76,15 @@ cp "$VAULT_SKILL/assets/examples/github-ops.contract.yaml" "$VAULT_CONTRACT"
 Initialize the key and inspect the public contract:
 
 ```bash
-"$VAULT_SKILL/scripts/credential-vault" key-init
-"$VAULT_SKILL/scripts/credential-vault" describe --contract "$VAULT_CONTRACT"
-"$VAULT_SKILL/scripts/credential-vault" records --contract "$VAULT_CONTRACT"
+bash "$VAULT_SKILL/scripts/credential-vault" key-init
+bash "$VAULT_SKILL/scripts/credential-vault" describe --contract "$VAULT_CONTRACT"
+bash "$VAULT_SKILL/scripts/credential-vault" records --contract "$VAULT_CONTRACT"
 ```
 
 Collect values locally:
 
 ```bash
-"$VAULT_SKILL/scripts/credential-vault" prompt \
+bash "$VAULT_SKILL/scripts/credential-vault" prompt \
   --contract "$VAULT_CONTRACT" \
   --data "$VAULT_DATA" \
   --record github
@@ -93,7 +93,7 @@ Collect values locally:
 Or use the loopback-only browser panel:
 
 ```bash
-"$VAULT_SKILL/scripts/credential-vault" panel \
+bash "$VAULT_SKILL/scripts/credential-vault" panel \
   --contract "$VAULT_CONTRACT" \
   --data "$VAULT_DATA" \
   --open
@@ -102,7 +102,7 @@ Or use the loopback-only browser panel:
 Inject selected values into a child command:
 
 ```bash
-"$VAULT_SKILL/scripts/credential-vault" exec \
+bash "$VAULT_SKILL/scripts/credential-vault" exec \
   --contract "$VAULT_CONTRACT" \
   --data "$VAULT_DATA" \
   --record github \
@@ -153,7 +153,7 @@ Secret-like kinds (`password`, `otp`, and `ssh-private-key`) are encrypted by de
 | `exec` | Inject selected fields into a child process environment. |
 | `panel` | Open a contract-driven local browser form. |
 
-Run `scripts/credential-vault <command> --help` for complete arguments.
+Run `bash scripts/credential-vault <command> --help` for complete arguments. The explicit `bash` keeps archive-based installations portable when executable bits are not preserved.
 
 ## Security boundaries
 

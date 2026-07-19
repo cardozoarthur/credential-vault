@@ -12,7 +12,7 @@ Use this skill to separate two concerns:
 
 ## Runtime Check
 
-Run `scripts/credential-vault --help` before the first operation. If Python dependencies are missing, run `scripts/bootstrap`; it creates an isolated runtime under `$CODEX_HOME/state/credential-vault/venv` by default. Override that location with `CREDENTIAL_VAULT_VENV` when the host uses another agent home.
+Run `bash scripts/credential-vault --help` before the first operation. If Python dependencies are missing, run `bash scripts/bootstrap`; it creates an isolated runtime under `$CODEX_HOME/state/credential-vault/venv` by default. Invoke both scripts through `bash` because archive-based skill installers may not preserve executable bits. Override the runtime location with `CREDENTIAL_VAULT_VENV` when the host uses another agent home.
 
 ## Quick Start
 
@@ -20,28 +20,28 @@ Run `scripts/credential-vault --help` before the first operation. If Python depe
 2. Initialize or reuse the local key:
 
 ```bash
-scripts/credential-vault key-init
+bash scripts/credential-vault key-init
 ```
 
 3. Inspect the contract without touching the data file or secret values:
 
 ```bash
-scripts/credential-vault describe --contract /path/to/contract.yaml
-scripts/credential-vault records --contract /path/to/contract.yaml
+bash scripts/credential-vault describe --contract /path/to/contract.yaml
+bash scripts/credential-vault records --contract /path/to/contract.yaml
 ```
 
 4. Collect values either from the terminal wizard or through the local panel:
 
 ```bash
-scripts/credential-vault panel --contract /path/to/contract.yaml --data /path/to/data.yaml --open
-scripts/credential-vault prompt --contract /path/to/contract.yaml --data /path/to/data.yaml --record github
-scripts/credential-vault set --contract /path/to/contract.yaml --data /path/to/data.yaml --record github --prompt auth.password
+bash scripts/credential-vault panel --contract /path/to/contract.yaml --data /path/to/data.yaml --open
+bash scripts/credential-vault prompt --contract /path/to/contract.yaml --data /path/to/data.yaml --record github
+bash scripts/credential-vault set --contract /path/to/contract.yaml --data /path/to/data.yaml --record github --prompt auth.password
 ```
 
 5. Inject values into a child process instead of printing them:
 
 ```bash
-scripts/credential-vault exec \
+bash scripts/credential-vault exec \
   --contract /path/to/contract.yaml \
   --data /path/to/data.yaml \
   --record github \
@@ -80,7 +80,7 @@ Read [`references/contract-schema.md`](references/contract-schema.md) for the fu
 Use prompt entry for one-off secrets:
 
 ```bash
-scripts/credential-vault set \
+bash scripts/credential-vault set \
   --contract /path/to/contract.yaml \
   --data /path/to/data.yaml \
   --record github \
@@ -90,7 +90,7 @@ scripts/credential-vault set \
 Use file input for multiline secrets such as SSH keys:
 
 ```bash
-scripts/credential-vault set \
+bash scripts/credential-vault set \
   --contract /path/to/contract.yaml \
   --data /path/to/data.yaml \
   --record production-ssh \
@@ -100,7 +100,7 @@ scripts/credential-vault set \
 Resolve non-secret metadata directly:
 
 ```bash
-scripts/credential-vault resolve \
+bash scripts/credential-vault resolve \
   --contract /path/to/contract.yaml \
   --data /path/to/data.yaml \
   --record github \
@@ -110,7 +110,7 @@ scripts/credential-vault resolve \
 Limit the terminal wizard to required fields only:
 
 ```bash
-scripts/credential-vault prompt \
+bash scripts/credential-vault prompt \
   --contract /path/to/contract.yaml \
   --data /path/to/data.yaml \
   --required-only
