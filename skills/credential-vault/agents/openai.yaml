@@ -1,0 +1,4 @@
+interface:
+  display_name: "Credential Vault"
+  short_description: "Store and inject local secrets safely"
+  default_prompt: "Use $credential-vault to define a credential contract and inject selected secrets without exposing the data file."

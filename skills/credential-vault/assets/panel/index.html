@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Credential Vault</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="backdrop"></div>
+    <main class="app-shell">
+      <section class="hero">
+        <p class="eyebrow">Local Credential Vault</p>
+        <h1 id="vault-title">Loading vault...</h1>
+        <p id="vault-description" class="lede"></p>
+        <div class="meta-row">
+          <div class="meta-card">
+            <span class="meta-label">Contract</span>
+            <code id="contract-path"></code>
+          </div>
+          <div class="meta-card">
+            <span class="meta-label">Data File</span>
+            <code id="data-path"></code>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <aside class="records-panel">
+          <div class="panel-heading">
+            <h2>Records</h2>
+            <p>Select one entry and save only that record.</p>
+          </div>
+          <nav id="record-list" class="record-list"></nav>
+        </aside>
+
+        <section class="editor-panel">
+          <div id="message" class="message hidden"></div>
+          <div id="record-empty" class="empty-state">
+            <h2>No record selected</h2>
+            <p>Choose a record on the left to render its contract-driven form.</p>
+          </div>
+          <form id="record-form" class="record-form hidden" novalidate>
+            <header class="record-header">
+              <div>
+                <p id="record-id" class="record-id"></p>
+                <h2 id="record-title"></h2>
+                <p id="record-description" class="record-description"></p>
+              </div>
+              <button id="save-button" type="submit" class="primary-button">
+                Save Record
+              </button>
+            </header>
+
+            <div id="field-list" class="field-list"></div>
+          </form>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

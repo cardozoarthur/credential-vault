@@ -1,0 +1,85 @@
+version: 1
+vault:
+  id: github-ops
+  title: GitHub Ops Vault
+  description: Local credentials for GitHub automation, API calls, and SSH access.
+records:
+  github:
+    title: GitHub Web Login
+    description: Username, password, OTP, and optional token for browser or CLI flows.
+    fields:
+      - id: username
+        path: auth.username
+        label: Username
+        kind: text
+        required: true
+        placeholder: octocat
+        validation:
+          min_length: 1
+        usage:
+          terminal_env: GITHUB_USERNAME
+          playwright_alias: githubUsername
+      - id: password
+        path: auth.password
+        label: Password
+        kind: password
+        required: true
+        help: Store the primary password or app-specific password.
+        usage:
+          terminal_env: GITHUB_PASSWORD
+          playwright_alias: githubPassword
+      - id: otp
+        path: auth.otp
+        label: OTP Code
+        kind: otp
+        help: Optional current one-time code for flows that still require it.
+        validation:
+          digits: 6
+        usage:
+          terminal_env: GITHUB_OTP
+          playwright_alias: githubOtp
+      - id: token
+        path: api.token
+        label: Personal Access Token
+        kind: password
+        help: Prefer this for API and CLI automation when available.
+        usage:
+          terminal_env: GITHUB_TOKEN
+  production-ssh:
+    title: Production SSH
+    description: SSH access material for an operations host.
+    fields:
+      - id: host
+        path: ssh.host
+        label: Host
+        kind: text
+        required: true
+        placeholder: prod.example.internal
+        usage:
+          terminal_env: TARGET_HOST
+      - id: port
+        path: ssh.port
+        label: Port
+        kind: number
+        placeholder: "22"
+        validation:
+          min: 1
+          max: 65535
+        usage:
+          terminal_env: TARGET_PORT
+      - id: user
+        path: ssh.user
+        label: SSH User
+        kind: text
+        required: true
+        placeholder: deploy
+        usage:
+          terminal_env: TARGET_USER
+      - id: private_key
+        path: ssh.private_key
+        label: Private Key
+        kind: ssh-private-key
+        required: true
+        help: Paste the full PEM or OpenSSH private key block.
+        usage:
+          playwright_alias: sshPrivateKey

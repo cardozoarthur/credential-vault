@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SKILL_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+CODEX_ROOT="${CODEX_HOME:-$HOME/.codex}"
+VENV_DIR="${CREDENTIAL_VAULT_VENV:-$CODEX_ROOT/state/credential-vault/venv}"
+PYTHON_BIN="${CREDENTIAL_VAULT_BOOTSTRAP_PYTHON:-python3}"
+
+if ! "$PYTHON_BIN" -c 'import sys; raise SystemExit(sys.version_info < (3, 10))'; then
+  printf '%s\n' "credential-vault: Python 3.10 or newer is required." >&2
+  exit 1
+fi
+
+if command -v uv >/dev/null 2>&1; then
+  uv venv --python "$PYTHON_BIN" "$VENV_DIR"
+  uv pip install --python "$VENV_DIR/bin/python" -r "$SKILL_DIR/requirements.txt"
+else
+  if ! "$PYTHON_BIN" -m venv "$VENV_DIR"; then
+    printf '%s\n' \
+      "credential-vault: could not create a virtual environment." \
+      "Install the Python venv package (python3-venv on Debian/Ubuntu) or install uv, then rerun this script." >&2
+    exit 1
+  fi
+  "$VENV_DIR/bin/python" -m pip install --disable-pip-version-check -r "$SKILL_DIR/requirements.txt"
+fi
+
+printf 'credential-vault: runtime ready at %s\n' "$VENV_DIR"

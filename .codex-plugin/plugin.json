@@ -1,0 +1,37 @@
+{
+  "name": "credential-vault",
+  "version": "0.1.0",
+  "description": "Keep credentials out of agent context with encrypted local storage and safe process injection.",
+  "author": {
+    "name": "Arthur Gomes de Freitas Cardozo",
+    "url": "https://github.com/cardozoarthur"
+  },
+  "homepage": "https://github.com/cardozoarthur/credential-vault#readme",
+  "repository": "https://github.com/cardozoarthur/credential-vault",
+  "license": "MIT",
+  "keywords": [
+    "credentials",
+    "secrets",
+    "codex",
+    "skill",
+    "local-first"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Credential Vault",
+    "shortDescription": "Keep local secrets out of agent context",
+    "longDescription": "Define public credential contracts, encrypt secret values locally, collect them through a terminal or browser panel, and inject only selected fields into child processes.",
+    "developerName": "Arthur Gomes de Freitas Cardozo",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/cardozoarthur/credential-vault",
+    "defaultPrompt": [
+      "Store a credential safely with $credential-vault.",
+      "Inject a saved secret into a terminal command.",
+      "Create a contract for an API token and SSH key."
+    ]
+  }
+}
